@@ -1,0 +1,209 @@
+/* ==================================== */
+/* 1. Estilos Globais e Reset Básico    */
+/* ==================================== */
+
+/* Remove margens e paddings padrão para melhor controle */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding e bordas não aumentem o tamanho do elemento */
+}
+
+body {
+    /* Define uma fonte moderna e legível. */
+    font-family: 'Georgia', serif; 
+    line-height: 1.6; /* Aumenta o espaçamento entre as linhas para melhor leitura */
+    background-color: #f8f8f8; /* Fundo muito claro, quase branco */
+    color: #333; /* Cor do texto escuro, mas suave */
+    padding: 20px; /* Espaço ao redor do conteúdo principal */
+}
+
+/* ==================================== */
+/* 2. Cabeçalho Principal (Hero Section)*/
+/* ==================================== */
+
+.hero-section {
+    background-color: #4a4e69; /* Cor de fundo de fallback */
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px; 
+    margin-bottom: 40px;
+    border-radius: 0 0 15px 15px; /* Bordas arredondadas apenas na parte inferior */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    min-height: 400px; /* Define a altura mínima da caixa (400 pixels)
+
+    /* --- PROPRIEDADES PARA A IMAGEM DE FUNDO (GATO) --- */
+    background-image: url('gato-grama.png.jpg'); /* Nome da sua imagem */
+    background-size: cover; /* Cobre a área */
+    background-position: center 70%; /* Centraliza a imagem */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Imagem fica fixa ao rolar a página */
+    
+    position: relative; 
+    z-index: 1; 
+}
+
+/* Criar um overlay semi-transparente para melhorar a legibilidade do texto */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Overlay preto com 40% de opacidade */
+    z-index: 2;
+    border-radius: inherit;
+}
+
+/* Garantir que o conteúdo (h1, p) fique acima do overlay */
+.hero-section h1,
+.hero-section p {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-section h1 {
+    font-size: 3.5em; /* Título principal maior */
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Sombra para destacar o texto */
+    /* Removido estilos antigos de h1 para não conflitar */
+    padding: 0;
+}
+
+.hero-section p {
+    font-size: 1.3em;
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ==================================== */
+/* 3. Estilizando Seções (Sections)     */
+/* ==================================== */
+
+section {
+    background-color: #9eb9dbfa; /* Fundo branco para cada seção */
+    margin-bottom: 25px;
+    padding: 30px;
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidade */
+}
+
+/* ==================================== */
+/* 4. Títulos das Seções (h2)           */
+/* ==================================== */
+
+h2 {
+    font-size: 1.8em;
+    color: #ffffffe4; /* Um tom de azul-esverdeado para títulos de seção */
+    margin-bottom: 15px;
+    border-left: 5px solid #1b3d50; /* Linha vertical para destacar */
+    padding-left: 10px;
+}
+
+/* Estilo para o link "Sobre mim" dentro do h2 */
+h2 a {
+    text-decoration: none; /* Remove o sublinhado do link */
+    color: inherit; /* Mantém a cor do h2 */
+}
+
+/* ==================================== */
+/* 5. Parágrafos e Texto (p)            */
+/* ==================================== */
+
+p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    text-align: justify; /* Justifica o texto para um visual mais limpo */
+}
+
+/* Ajuste para a quebra de linha <br> que você usou (idealmente, use margens/padding) */
+p br {
+    display: none; 
+}
+
+/* ==================================== */
+/* 6. Estilizando Hobbies (h3 e h4)     */
+/* (Estilizando a estrutura de Hobbies original do meu HTML) */
+/* ==================================== */
+
+h3 {
+    font-size: 1.3em;
+    color: #555;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+h4 {
+    font-size: 1.1em;
+    font-weight: normal; 
+    color: #444;
+    padding-left: 20px;
+    display: block; 
+    margin-bottom: 5px; 
+    position: relative;
+}
+
+
+/* ==================================== */
+/* 7. Estilo para sub-seções (Passa Tempo Favorito) */
+/* ==================================== */
+
+/* A section dentro da section dos Hobbies */
+section section {
+    background-color: #f0f0f5; /* Cor de fundo ligeiramente diferente para aninhar */
+    border-left: 5px solid #b8c4ff; /* Borda mais clara */
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Título da sub-seção */
+section section h2 {
+    color: #4a4e69; /* Usa a cor do H1 para o título da sub-seção */
+    border-left: 5px solid #4a4e69;
+}
+
+/* ==================================== */
+/* 8. Responsividade (Para telas menores) */
+/* ==================================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .hero-section {
+        padding: 40px 15px;
+        margin-bottom: 30px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5em;
+    }
+    
+    .hero-section p {
+        font-size: 1.1em;
+    }
+
+    section {
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+}
+ body {
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .carousel {
+            max-width: 800px; /* Largura máxima para o carrossel */
+            margin: 0 auto; /* Centralizar */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .carousel-item img {
+            height: 700px; /* Altura fixa para as imagens */
+            object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+        }
